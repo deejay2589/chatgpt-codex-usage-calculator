@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deejay2589.github.io/chatgpt-codex-usage-calculator/sitemap.xml
