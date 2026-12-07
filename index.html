@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Codex Usage Calculator — How Long Will Your Shared Allowance Last?</title>
+<meta name="description" content="Free ChatGPT Codex usage calculator: estimate how fast your shared ChatGPT + Codex allowance runs out. Since December 2026, Plus, Pro and Business share one token allowance across ChatGPT and Codex. No sign-up, everything runs in your browser.">
+<meta property="og:title" content="ChatGPT Codex Usage Calculator — Shared Allowance Estimator">
+<meta property="og:description" content="Since December 2026, ChatGPT and Codex share one usage allowance. Estimate how many messages your 5-hour and weekly windows can take — before you hit the limit mid-task.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0b1020; --panel:#131a2e; --panel2:#0f1526; --line:#26314f;
+    --text:#e8ecf6; --muted:#9aa7c4; --accent:#7aa2ff; --accent2:#38d6a5;
+    --warn:#ffb454; --err:#ff7a7a; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+  header{text-align:center;padding:26px 0 8px}
+  h1{font-size:2.1rem;margin:0 0 10px;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:1.02rem}
+  .warnbox{background:#2a1f0d;border:1px solid #6b4d15;color:#ffd9a0;border-radius:var(--radius);padding:12px 16px;font-size:.95rem;margin:20px auto 0;max-width:680px}
+  .warnbox strong{color:var(--warn)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:26px}
+  label{display:block;font-size:.88rem;color:var(--muted);margin:14px 0 5px}
+  label:first-of-type{margin-top:0}
+  input[type=number],select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:.97rem;font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+  input[type=range]{width:100%;accent-color:var(--accent2)}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-align:center}
+  .stat .v{font-size:1.5rem;font-weight:700;color:var(--accent2)}
+  .stat .v.hot{color:var(--err)}
+  .stat .k{font-size:.82rem;color:var(--muted);margin-top:2px}
+  .stat.wide{grid-column:1 / -1;text-align:left}
+  .stat.wide .v{font-size:1.25rem}
+  .breakdown{margin-top:16px;font-size:.92rem;color:#cdd6ec}
+  .breakdown div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .breakdown div:last-child{border-bottom:none}
+  .breakdown .total{font-weight:700;color:var(--text)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.93rem}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  td:last-child,th:last-child{text-align:right}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:var(--panel2)}
+  h2{font-size:1.35rem;margin:38px 0 10px;letter-spacing:-.01em}
+  p,li{color:#cdd6ec}
+  .muted{color:var(--muted)}
+  ul{padding-left:20px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-top:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 2px}
+  footer{margin-top:44px;text-align:center;color:var(--muted);font-size:.85rem}
+  code{background:#070b16;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em}
+  @media (max-width:560px){h1{font-size:1.6rem}.results{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>ChatGPT Codex <span class="grad">Usage Calculator</span></h1>
+    <p class="sub">Since December 2026, ChatGPT and Codex draw from <strong>one shared allowance</strong>. Every reasoning chat now eats into the same pool as your coding sessions. Estimate how far your plan stretches — before the limit stops you mid-task.</p>
+    <div class="warnbox">⚠️ <strong>Honest caveat:</strong> OpenAI has <strong>not published</strong> the token size of any plan&rsquo;s allowance. This is a <strong>range estimator</strong> built from OpenAI&rsquo;s own per-model message ranges and independent real-world measurements — not an exact meter. For your real numbers, check <strong>Settings &rarr; Usage</strong> in ChatGPT or run <code>/status</code> in the Codex CLI.</div>
+  </header>
+
+  <section class="card" aria-label="Codex usage calculator">
+    <div class="row">
+      <div>
+        <label for="plan">Your plan</label>
+        <select id="plan">
+          <option value="plus">Plus — $20/month</option>
+          <option value="pro100">Pro — $100/month</option>
+          <option value="pro200">Pro — $200/month</option>
+          <option value="business">Business — per seat</option>
+        </select>
+        <div class="hint">Plus and Business get a 5-hour window plus a weekly window. Pro gets a weekly window only.</div>
+      </div>
+      <div>
+        <label for="model">Codex model</label>
+        <select id="model">
+          <option value="astra">GPT-6.2 Astra — heaviest, 6–50 msgs / 5h</option>
+          <option value="sol">GPT-6.2 Sol — 17–180 msgs / 5h</option>
+          <option value="terra" selected>GPT-6.1 Terra — 35–285 msgs / 5h</option>
+          <option value="luna">GPT-6 Luna — lightest, 350–3,000 msgs / 5h</option>
+        </select>
+        <div class="hint">OpenAI&rsquo;s rough ranges for local messages per 5 hours on Plus. Heavier models burn the allowance far faster.</div>
+      </div>
+    </div>
+
+    <label for="messages">Codex messages in one 5-hour window: <span id="messagesLabel">20 messages</span></label>
+    <input type="range" id="messages" min="1" max="200" value="20" oninput="syncMessages()">
+    <div class="hint">How many Codex messages do you send in a busy 5-hour stretch? Drag, or type an exact value below.</div>
+
+    <div class="row">
+      <div>
+        <label for="messagesNum">Codex messages per 5 hours</label>
+        <input type="number" id="messagesNum" min="1" max="3000" value="20" oninput="syncMessagesNum()">
+      </div>
+      <div>
+        <label for="chatMsgs">Reasoning chats per day (shared pool)</label>
+        <input type="number" id="chatMsgs" min="0" max="500" value="10">
+        <div class="hint">Reasoning chats in ChatGPT now draw from the same allowance as Codex. Instant chats do not count.</div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="stat"><div class="v" id="windowUse">—</div><div class="k">of your 5-hour window used</div></div>
+      <div class="stat"><div class="v" id="weeklyValue">—</div><div class="k">weekly allowance, dollar-equivalent</div></div>
+      <div class="stat"><div class="v" id="verdict">—</div><div class="k">verdict for this pace</div></div>
+      <div class="stat wide"><div class="v" id="weeklyNote">—</div><div class="k" id="weeklyNoteLabel">Weekly picture</div></div>
+    </div>
+
+    <div class="breakdown" id="breakdown"></div>
+  </section>
+
+  <section class="card" aria-label="Quick reference">
+    <h2 style="margin-top:0">Quick reference — OpenAI&rsquo;s message ranges per 5 hours (Plus, local)</h2>
+    <p class="muted" style="margin-top:0">Click a row to load that model into the calculator. Ranges are wide because one message can be a one-liner or a huge agentic task.</p>
+    <table>
+      <thead><tr><th>Model</th><th>Messages / 5h</th><th>Best for</th></tr></thead>
+      <tbody id="quickTable"></tbody>
+    </table>
+  </section>
+
+  <h2>How the shared allowance works</h2>
+  <p>From December 2026, Plus, Pro and Business move to <strong>one usage allowance, measured in tokens</strong>, shared across ChatGPT and Codex. It switched over on <strong>December 2, 2026</strong> with a global reset. What used to be two separate pools is now one:</p>
+  <ul>
+    <li><strong>Counts toward it:</strong> reasoning chats, ChatGPT Work tasks, Codex (local and cloud), Codex code review, ChatGPT for Excel and Workspace Agents.</li>
+    <li><strong>Does not count:</strong> Instant chats, and Codex&rsquo;s automatic safety-review checks.</li>
+    <li><strong>Plus / Business:</strong> a 5-hour window <em>and</em> a weekly window — you need room in both. <strong>Pro:</strong> weekly window only.</li>
+    <li><strong>When it runs out:</strong> wait for the window to reset, use a reset if your plan shows one (Plus shows 2 in the bank), buy credits to keep working, or upgrade.</li>
+    <li><strong>Where to check:</strong> ChatGPT &rarr; Settings &rarr; Usage shows what is left and when it resets. In the Codex CLI, type <code>/status</code>.</li>
+  </ul>
+
+  <h2>What the measurements say</h2>
+  <p>OpenAI still has not published token pool sizes, but independent measurements from December 2026 give a usable yardstick:</p>
+  <ul>
+    <li><strong>Weekly allowance in dollars:</strong> the usage meter behaves like a dollar meter — about <strong>$66/week on Plus</strong>, <strong>$330–380/week on Pro $100</strong>, and <strong>$640–670/week on Pro $200</strong>, roughly <strong>14&times; the subscription price</strong> in every tier (inventivehq.com, December 2026).</li>
+    <li><strong>Tokens per percent:</strong> on Plus, a ~2M-token Codex job moved the 5-hour meter by 30–46%, i.e. roughly <strong>53,000–75,000 tokens per percentage point</strong> (bestagent.dev).</li>
+    <li><strong>Model choice dominates:</strong> on the same plan, Luna stretches roughly 50&times; further than Astra in message count — picking the lightest model that can do the job is the single biggest lever.</li>
+  </ul>
+
+  <h2>FAQ</h2>
+  <details><summary>Why can&rsquo;t this calculator be exact?</summary>
+  <p>Because OpenAI does not publish the token size of the allowance, and one &ldquo;message&rdquo; can cost a few thousand tokens or a few hundred thousand, depending on the model, the task size, the reasoning level and the tools used. Any calculator that gives you a single precise number is inventing it. This one shows you the range OpenAI itself publishes, so you can see best case vs worst case.</p></details>
+  <details><summary>Does chatting in ChatGPT really eat my Codex allowance now?</summary>
+  <p>Yes, for reasoning chats on Plus, Pro and Business — that is the December 2026 change. Instant chats are the exception and do not draw from the allowance. If you code with Codex every day, a long reasoning chat with a heavy model is now spending the same pool as your coding sessions.</p></details>
+  <details><summary>How do I check my real usage?</summary>
+  <p>In ChatGPT, open Settings &rarr; Usage — it shows your remaining allowance and reset times. In the Codex CLI, type <code>/status</code>. On the web, chatgpt.com/codex/settings/usage shows the Codex dashboard.</p></details>
+  <details><summary>What happens when I hit the limit?</summary>
+  <p>Work pauses until the window resets. On Plus, the 5-hour window comes back the same day. You can also use a reset if your plan shows one available, buy credits (Plus and Pro can keep working on credits after the allowance), or upgrade to a higher tier.</p></details>
+  <details><summary>Which model should I pick to make the allowance last?</summary>
+  <p>The lightest model that can do the job. OpenAI&rsquo;s own ranges say Luna handles roughly 350–3,000 messages per 5 hours on Plus, against 6–50 for Astra. Save Astra and Sol for the hardest tasks and default to Terra or Luna for routine work.</p></details>
+
+  <footer>
+    <p>Sources: OpenAI Help Center — understanding ChatGPT and Codex usage limits; OpenAI Codex pricing page (per-model message ranges); inventivehq.com (weekly dollar-equivalent measurements, Dec 2026); bestagent.dev (tokens-per-percent measurements). This calculator runs entirely in your browser — nothing is uploaded or stored.</p>
+    <p class="muted">Related: <a href="https://deejay2589.github.io/gemini-skill-generator/" style="color:var(--accent)">Gemini Skill Generator</a> · <a href="https://deejay2589.github.io/genie-4-cost-calculator/" style="color:var(--accent)">Genie 4 Cost Calculator</a></p>
+  </footer>
+
+</div>
+<script>
+  // OpenAI rough ranges: local messages per 5 hours on Plus (from OpenAI's Codex pricing page).
+  var MODELS = {
+    astra: {name: "GPT-6.2 Astra", low: 6,   high: 50,   use: "Hardest tasks only"},
+    sol:   {name: "GPT-6.2 Sol",   low: 17,  high: 180,  use: "Hard agentic work"},
+    terra: {name: "GPT-6.1 Terra", low: 35,  high: 285,  use: "Everyday coding"},
+    luna:  {name: "GPT-6 Luna",    low: 350, high: 3000, use: "Routine / high-volume work"}
+  };
+  // Third-party measured weekly allowance, dollar-equivalent (inventivehq.com, Dec 2026).
+  var PLANS = {
+    plus:     {name: "Plus ($20/mo)",   weeklyLow: 66,  weeklyHigh: 66,  has5h: true},
+    pro100:   {name: "Pro ($100/mo)",   weeklyLow: 330, weeklyHigh: 380, has5h: false},
+    pro200:   {name: "Pro ($200/mo)",   weeklyLow: 640, weeklyHigh: 670, has5h: false},
+    business: {name: "Business",        weeklyLow: 66,  weeklyHigh: 66,  has5h: true}
+  };
+
+  function money(n){ return "$" + n.toLocaleString("en-US", {maximumFractionDigits: 0}); }
+  function num(n){ return n.toLocaleString("en-US"); }
+  function pct(n){ return Math.round(n) + "%"; }
+  function val(id, def){
+    var v = parseFloat(document.getElementById(id).value);
+    return (isNaN(v) || v < 0) ? def : v;
+  }
+
+  function calc(){
+    var planKey = document.getElementById("plan").value;
+    var modelKey = document.getElementById("model").value;
+    var plan = PLANS[planKey];
+    var model = MODELS[modelKey];
+    var msgs = Math.max(Math.floor(val("messagesNum", 20)), 1);
+    var chatMsgs = Math.max(Math.floor(val("chatMsgs", 10)), 0);
+
+    // 5-hour window: msgs vs the model's published range. Best case = range high, worst case = range low.
+    var bestCase = msgs / model.high * 100;   // if every message were cheap
+    var worstCase = msgs / model.low * 100;    // if every message were expensive
+    var windowEl = document.getElementById("windowUse");
+    if (!plan.has5h) {
+      windowEl.textContent = "weekly only";
+      windowEl.classList.remove("hot");
+    } else {
+      windowEl.textContent = pct(bestCase) + "–" + pct(worstCase);
+      windowEl.classList.toggle("hot", worstCase >= 100);
+    }
+
+    document.getElementById("weeklyValue").textContent =
+      plan.weeklyLow === plan.weeklyHigh ? money(plan.weeklyLow) + " / week"
+        : money(plan.weeklyLow) + "–" + money(plan.weeklyHigh) + " / week";
+
+    var verdictEl = document.getElementById("verdict");
+    var verdict, note;
+    if (!plan.has5h) {
+      verdict = "Watch the week";
+      note = "Pro has no 5-hour window — only the weekly one matters. At " + num(msgs) + " " + model.name +
+        " messages per 5-hour stretch, the question is how many such stretches you run per week. " +
+        "Your weekly allowance is worth roughly " + money(plan.weeklyLow) + "–" + money(plan.weeklyHigh) +
+        " in usage (about 14× the subscription price). Check Settings → Usage to see where the week stands.";
+    } else if (worstCase >= 100) {
+      verdict = "You will hit the cap";
+      note = "At " + num(msgs) + " " + model.name + " messages per 5 hours, even the cheap end of the range uses " +
+        pct(bestCase) + " of the window — and at the expensive end you are past it (" + pct(worstCase) + "). " +
+        "Either spread the work out, drop to a lighter model, or keep Instant chats for anything that does not need reasoning.";
+    } else if (bestCase >= 50) {
+      verdict = "Tight — plan around it";
+      note = "At " + num(msgs) + " " + model.name + " messages per 5 hours you use " + pct(bestCase) + "–" + pct(worstCase) +
+        " of the window. A few heavy tasks or a batch of reasoning chats (you entered " + num(chatMsgs) +
+        " per day, which share the same pool) can push you over. Keep an eye on Settings → Usage.";
+    } else {
+      verdict = "Comfortable";
+      note = "At " + num(msgs) + " " + model.name + " messages per 5 hours you use roughly " + pct(bestCase) + "–" + pct(worstCase) +
+        " of the window — room to spare unless your tasks run unusually long. Your weekly allowance is worth roughly " +
+        money(plan.weeklyLow) + " in usage; the weekly window is the one to watch if you code every day.";
+    }
+    verdictEl.textContent = verdict;
+    verdictEl.classList.toggle("hot", worstCase >= 100 && plan.has5h);
+    document.getElementById("weeklyNote").textContent = note;
+    document.getElementById("weeklyNoteLabel").textContent =
+      "Weekly picture — " + plan.name + " · " + model.name;
+
+    document.getElementById("breakdown").innerHTML =
+      "<div><span>Model range — " + model.name + " (OpenAI, Plus, local)</span><span>" + num(model.low) + "–" + num(model.high) + " msgs / 5h</span></div>" +
+      "<div><span>Your pace — " + num(msgs) + " Codex messages per 5h</span><span>" + pct(bestCase) + "–" + pct(worstCase) + " of window</span></div>" +
+      "<div><span>Reasoning chats per day (same pool)</span><span>" + num(chatMsgs) + " / day</span></div>" +
+      "<div><span>Weekly allowance, dollar-equivalent (measured)</span><span>" + money(plan.weeklyLow) + (plan.weeklyLow === plan.weeklyHigh ? "" : "–" + money(plan.weeklyHigh)) + " / week</span></div>" +
+      "<div class='total'><span>Check your real numbers</span><span>Settings → Usage · or /status in Codex CLI</span></div>";
+  }
+
+  function syncMessages(){
+    var m = document.getElementById("messages").value;
+    document.getElementById("messagesNum").value = m;
+    document.getElementById("messagesLabel").textContent = m + " messages";
+    calc();
+  }
+  function syncMessagesNum(){
+    var m = Math.min(Math.max(parseInt(document.getElementById("messagesNum").value, 10) || 20, 1), 3000);
+    document.getElementById("messages").value = Math.min(m, 200);
+    document.getElementById("messagesLabel").textContent = m + " messages";
+    calc();
+  }
+
+  (function buildQuickTable(){
+    var html = "";
+    Object.keys(MODELS).forEach(function(k){
+      var m = MODELS[k];
+      html += "<tr onclick=\"loadModel('" + k + "')\"><td>" + m.name + "</td><td>" + num(m.low) + "–" + num(m.high) + "</td><td>" + m.use + "</td></tr>";
+    });
+    document.getElementById("quickTable").innerHTML = html;
+  })();
+  function loadModel(k){
+    document.getElementById("model").value = k;
+    calc();
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  ["plan","model","messagesNum","chatMsgs"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calc);
+    document.getElementById(id).addEventListener("change", calc);
+  });
+  calc();
+</script>
+</body>
+</html>
